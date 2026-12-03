@@ -29,7 +29,6 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
     MISSING_PKGS="${MISSING_PKGS} ffmpeg"
 fi
 
-# PyQt6 grafik arayüzünün Pardus/Debian/Ubuntu'da sorunsuz açılması için gerekli sistem kütüphaneleri
 if command -v dpkg >/dev/null 2>&1; then
     for pkg in libxcb-cursor0 libegl1 libxkbcommon-x11-0; do
         if ! dpkg -s "$pkg" >/dev/null 2>&1; then
@@ -65,11 +64,17 @@ else
 fi
 
 echo "[3/5] Python sanal ortamı ve kütüphaneler kuruluyor..."
-if [ ! -d "${APP_DIR}/venv" ]; then
+if [ ! -x "${APP_DIR}/venv/bin/python" ]; then
+    rm -rf "${APP_DIR}/venv"
     python3 -m venv "${APP_DIR}/venv"
 fi
-"${APP_DIR}/venv/bin/pip" install --upgrade pip --progress-bar on
-"${APP_DIR}/venv/bin/pip" install -r "${APP_DIR}/requirements.txt" --progress-bar on
+
+if ! "${APP_DIR}/venv/bin/python" -m pip --version >/dev/null 2>&1; then
+    "${APP_DIR}/venv/bin/python" -m ensurepip --upgrade || true
+fi
+
+"${APP_DIR}/venv/bin/python" -m pip install --upgrade pip --progress-bar on
+"${APP_DIR}/venv/bin/python" -m pip install -r "${APP_DIR}/requirements.txt" --progress-bar on
 
 echo "[4/5] Kütüphane doğrulaması yapılıyor..."
 "${APP_DIR}/venv/bin/python" -c "import PyQt6.QtWidgets, yt_dlp, PIL, requests; print('Kütüphane kontrolü başarılı: PyQt6, yt-dlp, Pillow, requests hazır.')"
