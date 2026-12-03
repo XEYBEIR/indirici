@@ -55,7 +55,7 @@ Kurulum betiği sisteminizdeki `python3`, `python3-venv`, `pip`, `ffmpeg` ve ger
 
 Terminali açıp aşağıdaki komutu yapıştırın:
 ```bash
-git clone https://github.com/XEYBEIR/AgDosyaSistemi.git && cd AgDosyaSistemi/linux && chmod +x kur_ve_derle.sh && ./kur_ve_derle.sh
+git clone https://github.com/XEYBEIR/indirici.git && cd indirici && chmod +x install.sh && ./install.sh
 ```
 
 **Kurulum bittikten sonra başlatmak için:**
